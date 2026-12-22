@@ -95,6 +95,9 @@ jobs:
         pip install -r conans/requirements_dev.txt
         pip install -r conans/requirements_server.txt
         pip install meson
+        # runner images moved from CMake 3.31 to CMake 4.x on 15 Sep 2025 (and ubuntu-latest is now 26.04); CMake 4 removed
+        # compatibility with cmake_minimum_required < 3.5, which these tests use. Restore the CMake 3.31 of the code's date
+        pip install "cmake==3.31.6"
 
     - name: Run tests
       uses: ./.github/actions/test-coverage
